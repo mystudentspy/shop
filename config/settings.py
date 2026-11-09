@@ -1,11 +1,13 @@
 from pathlib import Path
-from environs import env
+from environs import Env
+env = Env()
+env.read_env()
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-SECRET_KEY = 'django-insecure-9-#^^(3^ctgnf&ia$bc%qqr&yxm#3x2uzltey9y@3!%cj-qw$y'
-SECRET_KEY = env.str("SECRET_KEY")
+SECRET_KEY = env.str("KEY")
 
 DEBUG = True
 
