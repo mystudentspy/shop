@@ -1,10 +1,14 @@
 from django.contrib import admin
-from .models import Oluvchi
+from .models import Oluvchi, Sotuvchi, Mahsulot
 
 @admin.register(Oluvchi)
 class OluvchiAdmin(admin.ModelAdmin):
-    list_display = ('yosh1','yosh2','yosh3','yosh4','yosh5','yosh6','yosh7'
-                    ,'yosh8','yosh9','yosh10','yosh11','yosh12','yosh13','yosh14',)
+    list_display = ('ism', 'yosh')
 
+@admin.register(Sotuvchi)
+class SotuvchiAdmin(admin.ModelAdmin):
+    list_display = ('ism', 'familya', 'email')
 
-
+@admin.register(Mahsulot)
+class MahsulotAdmin(admin.ModelAdmin):
+    list_display = ('nom', 'rang', 'narh', 'oluvchi', 'sotuvchi')
