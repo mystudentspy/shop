@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    oluvchi
+{% endblock %}
+
+{% block content %}
+
+<h1>Oluvchining to'liq ma'lumotlari:</h1>
+
+<h2>
+    {{ oluvchi.ism }}
+    {{ oluvchi.yosh }}
+    {{ oluvchi.email }}
+</h2>
+
+<a href="{% url 'oluvchilar' %}">
+    Orqaga
+</a>
+
+{% endblock %}

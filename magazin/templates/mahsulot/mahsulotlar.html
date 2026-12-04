@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Mahsulotlar
+{% endblock %}
+
+{% block content %}
+
+<h1>Barcha mahsulotlar shu yerda</h1>
+
+<form>
+    <input name="search" placeholder="qidiruv" type="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
+<ol>
+    {% for i in mahsulotlar %}
+        <li>
+            <a href="{% url 'detail_mahsulot' i.pk %}">
+                {{ i.nom }}
+                {{ i.narh }}
+            </a>
+        </li>
+    {% empty %}
+        <h1>
+            natija yo'q
+        </h1>
+    {% endfor %}
+</ol>
+
+{% endblock %}

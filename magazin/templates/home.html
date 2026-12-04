@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}
+    home
+{% endblock %}
+{% block content %}
+    <h1>
+        Mening magazinim bo'limlari:
+    </h1>
+<br>
+<form action="{% url 'mahsulotlar' %}">
+        <button>
+            mahsulotlar
+        </button>
+</form>
+<br>
+<form action="{% url 'sotuvchilar' %}">
+        <button>
+            sotuvchilar
+        </button>
+</form>
+<br>
+<form action="{% url 'oluvchilar' %}">
+        <button>
+            oluvchilar
+        </button>
+</form>
+<br>
+{% endblock %}

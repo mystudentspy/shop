@@ -1,6 +1,7 @@
 from django.core.validators import MinValueValidator
 from django.db import models
 
+
 class TimeStampedModel(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
@@ -10,6 +11,7 @@ class TimeStampedModel(models.Model):
 class Oluvchi(TimeStampedModel):
     ism = models.CharField(max_length=50)
     yosh = models.PositiveIntegerField(default=18)
+    email = models.EmailField()
     def __str__(self):
         return self.ism
 

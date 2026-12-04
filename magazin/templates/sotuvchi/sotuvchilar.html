@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Sotuvchilar
+{% endblock %}
+
+{% block content %}
+
+<h1>Barcha sotuvchilar shu yerda</h1>
+
+<form>
+    <input name="search" placeholder="qidiruv" type="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
+
+<ol>
+    {% for i in sotuvchilar %}
+        <li>
+             <a href="{% url 'detail_sotuvchi' i.pk %}">
+                {{ i.ism }}
+                {{ i.yosh }}
+                {{ i.email }}
+            </a>
+        </li>
+    {% empty %}
+    <h1>
+        natija yo'q
+    </h1>
+    {% endfor %}
+</ol>
+
+{% endblock %}
+
